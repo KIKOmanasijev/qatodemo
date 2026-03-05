@@ -1,7 +1,7 @@
 <div class="grid gap-6 md:grid-cols-2">
     {{-- Form on the left --}}
     <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-700 dark:bg-zinc-800">
-        <flux:heading size="lg" class="mb-4">{{ __('Add student') }}</flux:heading>
+        <flux:heading size="lg" class="mb-4">{{ __('Add students') }}</flux:heading>
         <form wire:submit="addStudent" class="space-y-4">
             <flux:input
                 wire:model="student_first_name"
@@ -25,7 +25,9 @@
     <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-700 dark:bg-zinc-800">
         <flux:heading size="lg" class="mb-4">{{ __('Students') }}</flux:heading>
         @if ($this->students->isEmpty())
-            <flux:text class="text-zinc-500 dark:text-zinc-400">{{ __('No students yet.') }}</flux:text>
+            <div class="flex items-center justify-center">
+                <flux:text class="text-zinc-500 dark:text-zinc-400">{{ __('No students yet.') }}</flux:text>
+            </div>
         @else
             <ul class="space-y-2">
                 @foreach ($this->students as $student)

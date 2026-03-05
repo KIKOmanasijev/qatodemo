@@ -12,10 +12,6 @@ class StudentsDemo extends Component
 
     public string $student_last_name = '';
 
-    /**
-     * Add a new student. Intentionally sends wrong payload keys
-     * (student_first_name / student_last_name) instead of first_name / last_name.
-     */
     public function addStudent(): void
     {
         $this->validate([
@@ -23,11 +19,9 @@ class StudentsDemo extends Component
             'student_last_name' => ['required', 'string', 'max:255'],
         ]);
 
-        // Intentionally wrong: sending student_first_name/student_last_name
-        // instead of first_name/last_name as expected by the Student model.
         Student::create([
-            'student_first_name' => $this->student_first_name,
-            'student_last_name' => $this->student_last_name,
+            'first_name' => $this->student_first_name,
+            'last_name' => $this->student_last_name,
         ]);
 
         $this->reset(['student_first_name', 'student_last_name']);
